@@ -23,7 +23,7 @@
   --sans:"IBM Plex Sans","IBM Plex Sans TC",system-ui,sans-serif;
   --serif:"IBM Plex Serif",Georgia,serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --rail:19rem;
+  --rail:18rem;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -44,10 +44,10 @@ li.zh,li.en{display:list-item}
 [data-lang="zh"] li.en,[data-lang="en"] li.zh{display:none}
 
 /* ---------- layout ---------- */
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:92rem;margin:0 auto;padding:0 1.5rem}
 @media(min-width:920px){
   .wrap{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);
-        gap:clamp(3.25rem,5vw,4.5rem);padding:0 clamp(2rem,4vw,2.75rem)}
+        gap:clamp(2.5rem,3.4vw,4rem);padding:0 clamp(1.4rem,3vw,2.75rem)}
   .rail{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
         padding:3.15rem 0 2.35rem;scrollbar-width:none;-ms-overflow-style:none}
   .rail::-webkit-scrollbar{display:none}
@@ -113,6 +113,38 @@ li.zh,li.en{display:list-item}
   .nav-list a::before{display:none}
   .nav-list a.active,.nav-list a[aria-current="location"]{background:var(--surface);border-color:rgba(121,184,201,.5)}
 }
+
+
+/* ---------- overview and full-width academic layout ---------- */
+.overview-lede{margin:0 0 .95rem;max-width:78ch;font-size:1.08rem;line-height:1.82;color:#e0e9f3}
+.overview-support{margin:0;max-width:85ch;color:#aab8c7;line-height:1.86}
+.overview-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1.8rem}
+.overview-pills a{display:flex;gap:.75rem;padding:1rem 1.05rem;border:1px solid #273543;border-radius:8px;background:rgba(121,184,201,.035);min-width:0}
+.overview-pills a:hover{background:rgba(121,184,201,.08);border-color:#547c8e}
+.overview-pills-num{font:500 .7rem var(--mono);color:var(--accent);padding-top:.2rem}
+.overview-pills strong{display:block;color:#dfeaf4;font-size:1rem;margin-bottom:.2rem;font-weight:600}
+.overview-pills small{display:block;color:var(--muted);font-size:.75rem;line-height:1.52}
+.profile-path{font-size:.82rem;color:var(--muted);margin-top:1.1rem}
+.profile-path a{color:#b9cedc}
+.email-text{color:var(--accent);font-family:var(--mono);font-size:.82rem}
+.service-block{margin-top:1.6rem}
+.service-block:first-of-type{margin-top:.3rem}
+.service-block>.subsection{padding-bottom:.65rem;border-bottom:1px solid var(--line);margin-bottom:.65rem;font-size:.94rem}
+.service-block .entry:last-child{border-bottom:0}
+.review-list{columns:2;column-gap:2.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.review-list li{break-inside:avoid;position:relative;padding:.48rem .3rem .48rem 1rem;color:#b9c8d6;font-size:.92rem;line-height:1.55}
+.review-list li::before{content:"";position:absolute;left:0;top:1.1em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.contact-pane{padding-top:.4rem}
+.contact-pane .subsection{margin:0 0 .6rem}
+.contact-pane p{margin:0 0 1.1rem;color:#acb9c9;font-size:.93rem;line-height:1.8}
+.contact-pane .contact-email{font:500 1rem/1.65 var(--mono);color:#d9e7f1;overflow-wrap:anywhere;margin-bottom:.55rem}
+.copy-email{font:500 .75rem/1.4 var(--mono);background:transparent;color:var(--accent);padding:0 0 .3rem;border:0;border-bottom:1px solid rgba(121,184,201,.5);cursor:pointer}
+.copy-email:hover{color:#b4e2ed}
+.copy-result{display:block;margin-top:.3rem;min-height:1.4em;color:var(--muted);font-size:.75rem}
+.contact-pane .contact-secondary{margin:1rem 0 0;font-size:.86rem}
+@media(max-width:1050px){.overview-pills{grid-template-columns:1fr}.overview-pills a{padding:.7rem .85rem}}
+@media(max-width:700px){.review-list{columns:1}.contact-grid{grid-template-columns:1fr;gap:1rem}}
 
 /* ---------- sections ---------- */
 section{margin-bottom:3.7rem;scroll-margin-top:1.5rem}
@@ -254,14 +286,12 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
 
   <nav class="site-nav" aria-label="Section navigation">
     <ul class="nav-list">
-      <li><a href="#research"><span class="zh">研究領域</span><span class="en">Research</span></a></li>
-      <li><a href="#grants"><span class="zh">研究計畫</span><span class="en">Grants</span></a></li>
-      <li><a href="#publications"><span class="zh">期刊論文</span><span class="en">Publications</span></a></li>
-      <li><a href="#talks"><span class="zh">受邀演講</span><span class="en">Invited Talks</span></a></li>
-      <li><a href="#supervision"><span class="zh">論文指導</span><span class="en">Supervision</span></a></li>
-      <li><a href="#education"><span class="zh">學歷</span><span class="en">Education</span></a></li>
-      <li><a href="#experience"><span class="zh">工作經歷</span><span class="en">Experience</span></a></li>
+      <li><a href="#overview"><span class="zh">總覽</span><span class="en">Overview</span></a></li>
+      <li><a href="#research"><span class="zh">研究</span><span class="en">Research</span></a></li>
+      <li><a href="#publications"><span class="zh">論文</span><span class="en">Publications</span></a></li>
       <li><a href="#teaching"><span class="zh">教學</span><span class="en">Teaching</span></a></li>
+      <li><a href="#service"><span class="zh">服務</span><span class="en">Service</span></a></li>
+      <li><a href="#contact-section"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
     </ul>
   </nav>
 
@@ -270,7 +300,7 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
     <p class="rail-h en">Contact</p>
     <dl class="contact">
       <dt>Email</dt>
-      <dd><a href="mailto:jacky5112@cute.edu.tw">jacky5112@cute.edu.tw</a></dd>
+      <dd><span class="email-text">jacky5112 [at] cute.edu.tw</span></dd>
 
       <dt>ORCID</dt>
       <dd><a href="https://orcid.org/0009-0001-5932-5761" class="doi" target="_blank" rel="noopener noreferrer">0009-0001-5932-5761</a></dd>
@@ -294,6 +324,28 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
 
 <!-- ============ MAIN ============ -->
 <main class="main">
+
+<section id="overview" class="overview">
+  <h2 class="zh">總覽</h2>
+  <h2 class="en">Overview</h2>
+
+  <div class="zh">
+    <p class="overview-lede">黃綱正現任中國科技大學資訊工程系助理教授，2025 年取得國防大學資訊工程博士學位。研究以 <strong>AI for Science</strong> 為核心，聚焦非線性動力學、複雜系統、時空混沌及學習式控制方法。</p>
+    <p class="overview-support">研究亦涵蓋資訊安全、惡意程式分析及安全系統，並結合國防科研與產業實務經驗，投入研究、教學及學術交流。</p>
+  </div>
+  <div class="en">
+    <p class="overview-lede">Gang-Cheng Huang is an Assistant Professor in the Department of Computer Science and Information Engineering at China University of Technology, Taiwan. He received his Ph.D. in Computer Science and Information Engineering from National Defense University in 2025.</p>
+    <p class="overview-support">His research centers on <strong>AI for Science</strong>, nonlinear dynamics, complex systems, spatiotemporal chaos, and learning-based control. He also works in cybersecurity, drawing on prior experience in defense research and industry.</p>
+  </div>
+
+  <div class="overview-pills" aria-label="Teaching, research, and service">
+    <a href="#research"><span class="overview-pills-num">01</span><span><strong class="en">Research</strong><strong class="zh">研究</strong><small class="en">AI for Science · Nonlinear Dynamics</small><small class="zh">人工智慧科學研究 · 非線性動力學</small></span></a>
+    <a href="#teaching"><span class="overview-pills-num">02</span><span><strong class="en">Teaching</strong><strong class="zh">教學</strong><small class="en">Digital Forensics · Machine Learning</small><small class="zh">數位鑑識 · 機器學習</small></span></a>
+    <a href="#service"><span class="overview-pills-num">03</span><span><strong class="en">Service</strong><strong class="zh">服務</strong><small class="en">Invited Talks · Journal Reviewing</small><small class="zh">受邀演講 · 期刊審稿</small></span></a>
+  </div>
+  <div class="profile-path zh">完整學經歷：<a href="#education">學歷</a><span aria-hidden="true"> · </span><a href="#experience">工作經歷</a></div>
+  <div class="profile-path en">Background: <a href="#education">Education</a><span aria-hidden="true"> · </span><a href="#experience">Work Experience</a></div>
+</section>
 
 <section id="research">
   <h2 class="zh">研究領域</h2>
@@ -414,40 +466,7 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
   </details>
 </section>
 
-<section id="talks">
-  <h2 class="zh">受邀演講</h2>
-  <h2 class="en">Invited Talks</h2>
 
-  <div class="entry">
-    <div class="yr">2026.11.26</div>
-    <div class="bd">
-      <div class="zh"><strong><a href="https://csie.ntut.edu.tw/p/406-1070-156730,r2155.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">混沌與人工智慧在資訊安全中的應用</a></strong><br>
-        <span class="campus">國立臺北科技大學 資訊工程系</span></div>
-      <div class="en"><strong><a href="https://csie.ntut.edu.tw/p/406-1070-156730,r2155.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">Applications of Chaos and Artificial Intelligence in Cybersecurity</a></strong><br>
-        <span class="campus">Department of Computer Science and Information Engineering, National Taipei University of Technology</span></div>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="yr">2026.09.23</div>
-    <div class="bd">
-      <div class="zh"><strong><a href="https://dcs.site.nthu.edu.tw/p/406-1174-314029,r67.php" target="_blank" rel="noopener noreferrer">From Cybersecurity to AI for Science: Using, Discovering, and Controlling Chaos</a></strong><br>
-        <span class="campus">國立清華大學 資訊工程學系</span></div>
-      <div class="en"><strong><a href="https://dcs.site.nthu.edu.tw/p/406-1174-314029,r67.php" target="_blank" rel="noopener noreferrer">From Cybersecurity to AI for Science: Using, Discovering, and Controlling Chaos</a></strong><br>
-        <span class="campus">Department of Computer Science, National Tsing Hua University</span></div>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="yr">2026.04.17</div>
-    <div class="bd">
-      <div class="zh"><strong>Deep Reinforcement Learning for Chaotic Dynamical Systems</strong><br>
-        <span class="campus">國防大學理工學院 資訊工程系</span></div>
-      <div class="en"><strong>Deep Reinforcement Learning for Chaotic Dynamical Systems</strong><br>
-        <span class="campus">Department of Computer Science and Information Engineering, Chung Cheng Institute of Technology, National Defense University</span></div>
-    </div>
-  </div>
-</section>
 
 <section id="supervision">
   <h2 class="zh">研究生論文指導</h2>
@@ -482,6 +501,172 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
         <span class="campus">Chung Cheng Institute of Technology, National Defense University · Master's Thesis</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <h2 class="zh">教學</h2>
+  <h2 class="en">Teaching</h2>
+
+  <details open>
+    <summary>
+      <span class="zh">115 學年度 上學期</span><span class="en">Fall 2026</span>
+      <span class="term zh">2026 Fall</span><span class="term en">115-1</span>
+    </summary>
+    <ul class="courses zh">
+      <li>數位鑑識 <span class="campus">新竹</span></li>
+      <li>資訊安全 <span class="campus">新竹</span></li>
+      <li>機器學習應用 <span class="campus">新竹</span></li>
+      <li>計算機組織 <span class="campus">新竹</span></li>
+      <li>資料科技與運用 <span class="campus">新竹</span></li>
+    </ul>
+    <ul class="courses en">
+      <li>Digital Forensics <span class="campus">Hsinchu</span></li>
+      <li>Information Security <span class="campus">Hsinchu</span></li>
+      <li>Machine Learning Applications <span class="campus">Hsinchu</span></li>
+      <li>Computer Organization <span class="campus">Hsinchu</span></li>
+      <li>Data Technology and Applications <span class="campus">Hsinchu</span></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>
+      <span class="zh">114 學年度 下學期</span><span class="en">Spring 2026</span>
+      <span class="term zh">2026 Spring</span><span class="term en">114-2</span>
+    </summary>
+    <ul class="courses zh">
+      <li>網路概論 <span class="campus">新竹</span></li>
+      <li>網路規劃設計 <span class="campus">新竹</span></li>
+      <li>Python 程式語言 <span class="campus">台北</span></li>
+      <li>Python 程式語言實務 <span class="campus">台北</span></li>
+    </ul>
+    <ul class="courses en">
+      <li>Computer Networks and the Internet <span class="campus">Hsinchu</span></li>
+      <li>Network Planning and Design <span class="campus">Hsinchu</span></li>
+      <li>Python Programming Language <span class="campus">Taipei</span></li>
+      <li>Python Programming in Practice <span class="campus">Taipei</span></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>
+      <span class="zh">114 學年度 上學期</span><span class="en">Fall 2025</span>
+      <span class="term zh">2025 Fall</span><span class="term en">114-1</span>
+    </summary>
+    <ul class="courses zh">
+      <li>無線與行動網路概論 <span class="campus">新竹</span></li>
+      <li>網路概論 <span class="campus">台北</span></li>
+      <li>無線通訊與網路安全技術 <span class="campus">台北・碩士班</span></li>
+      <li>資訊安全導論 <span class="campus">台北・碩士班</span></li>
+    </ul>
+    <ul class="courses en">
+      <li>Introduction to Wireless and Mobile Networking <span class="campus">Hsinchu</span></li>
+      <li>Computer Networks and the Internet <span class="campus">Taipei</span></li>
+      <li>Wireless Communications and Network Security <span class="campus">Taipei · M.S.</span></li>
+      <li>Introduction to Information Security <span class="campus">Taipei · M.S.</span></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>
+      <span class="zh">113 學年度 下學期</span><span class="en">Spring 2025</span>
+      <span class="term zh">2025 Spring</span><span class="term en">113-2</span>
+    </summary>
+    <ul class="courses zh">
+      <li>APPs 安全檢測 <span class="campus">台北・新竹</span></li>
+      <li>軟體測試 <span class="campus">台北・新竹</span></li>
+    </ul>
+    <ul class="courses en">
+      <li>Apps Security Testing <span class="campus">Taipei · Hsinchu</span></li>
+      <li>Software Testing <span class="campus">Taipei · Hsinchu</span></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>
+      <span class="zh">113 學年度 上學期</span><span class="en">Fall 2024</span>
+      <span class="term zh">2024 Fall</span><span class="term en">113-1</span>
+    </summary>
+    <ul class="courses zh">
+      <li>網際網路與網頁安全 <span class="campus">新竹</span></li>
+      <li>網站安全防護實務 <span class="campus">台北</span></li>
+      <li>物聯網系統整合應用 <span class="campus">台北・碩士班</span></li>
+      <li>資訊安全導論 <span class="campus">台北・碩士班</span></li>
+    </ul>
+    <ul class="courses en">
+      <li>Internet and Website Security <span class="campus">Hsinchu</span></li>
+      <li>Web Application Security Practice <span class="campus">Taipei</span></li>
+      <li>Smart Applications and IoT System Integration <span class="campus">Taipei · M.S.</span></li>
+      <li>Introduction to Information Security <span class="campus">Taipei · M.S.</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="service">
+  <h2 class="zh">學術服務</h2>
+  <h2 class="en">Academic Service</h2>
+
+  <div id="talks" class="service-block">
+    <h3 class="subsection zh">受邀演講</h3>
+    <h3 class="subsection en">Invited Talks</h3>
+  <div class="entry">
+    <div class="yr">2026.11.26</div>
+    <div class="bd">
+      <div class="zh"><strong><a href="https://csie.ntut.edu.tw/p/406-1070-156730,r2155.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">混沌與人工智慧在資訊安全中的應用</a></strong><br>
+        <span class="campus">國立臺北科技大學 資訊工程系</span></div>
+      <div class="en"><strong><a href="https://csie.ntut.edu.tw/p/406-1070-156730,r2155.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">Applications of Chaos and Artificial Intelligence in Cybersecurity</a></strong><br>
+        <span class="campus">Department of Computer Science and Information Engineering, National Taipei University of Technology</span></div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="yr">2026.09.23</div>
+    <div class="bd">
+      <div class="zh"><strong><a href="https://dcs.site.nthu.edu.tw/p/406-1174-314029,r67.php" target="_blank" rel="noopener noreferrer">From Cybersecurity to AI for Science: Using, Discovering, and Controlling Chaos</a></strong><br>
+        <span class="campus">國立清華大學 資訊工程學系</span></div>
+      <div class="en"><strong><a href="https://dcs.site.nthu.edu.tw/p/406-1174-314029,r67.php" target="_blank" rel="noopener noreferrer">From Cybersecurity to AI for Science: Using, Discovering, and Controlling Chaos</a></strong><br>
+        <span class="campus">Department of Computer Science, National Tsing Hua University</span></div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="yr">2026.04.17</div>
+    <div class="bd">
+      <div class="zh"><strong>Deep Reinforcement Learning for Chaotic Dynamical Systems</strong><br>
+        <span class="campus">國防大學理工學院 資訊工程系</span></div>
+      <div class="en"><strong>Deep Reinforcement Learning for Chaotic Dynamical Systems</strong><br>
+        <span class="campus">Department of Computer Science and Information Engineering, Chung Cheng Institute of Technology, National Defense University</span></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="service-block">
+    <h3 class="subsection zh">期刊審稿</h3>
+    <h3 class="subsection en">Journal Reviewing</h3>
+    <ul class="review-list">
+      <li>Advances in Differential Equations and Control Processes</li>
+      <li>Arabian Journal of Mathematics</li>
+      <li>Cognitive Neurodynamics</li>
+      <li>Computers &amp; Security</li>
+      <li>Computers, Materials &amp; Continua</li>
+      <li>Discover Analytics</li>
+      <li>Discover Artificial Intelligence</li>
+      <li>Discover Computing</li>
+      <li>IEEE Access</li>
+      <li>IEEE Systems Journal</li>
+      <li>IEEE Transactions on Reliability</li>
+      <li>International Journal of Information Security</li>
+      <li>International Journal of Machine Learning and Cybernetics</li>
+      <li>Journal of Computer Virology and Hacking Techniques</li>
+      <li>Journal of King Saud University – Computer and Information Sciences</li>
+      <li>Machine Learning</li>
+      <li>Mathematics</li>
+      <li>Nonlinear Dynamics</li>
+      <li>Physica Scripta</li>
+      <li>Scientific Reports</li>
+      <li>Symmetry</li>
+      <li>Wireless Networks</li>
+    </ul>
   </div>
 </section>
 
@@ -585,107 +770,29 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
   </div>
 </section>
 
-<section id="teaching">
-  <h2 class="zh">教學</h2>
-  <h2 class="en">Teaching</h2>
-
-  <details open>
-    <summary>
-      <span class="zh">115 學年度 上學期</span><span class="en">Fall 2026</span>
-      <span class="term zh">2026 Fall</span><span class="term en">115-1</span>
-    </summary>
-    <ul class="courses zh">
-      <li>數位鑑識 <span class="campus">新竹</span></li>
-      <li>資訊安全 <span class="campus">新竹</span></li>
-      <li>機器學習應用 <span class="campus">新竹</span></li>
-      <li>計算機組織 <span class="campus">新竹</span></li>
-      <li>資料科技與運用 <span class="campus">新竹</span></li>
-    </ul>
-    <ul class="courses en">
-      <li>Digital Forensics <span class="campus">Hsinchu</span></li>
-      <li>Information Security <span class="campus">Hsinchu</span></li>
-      <li>Machine Learning Applications <span class="campus">Hsinchu</span></li>
-      <li>Computer Organization <span class="campus">Hsinchu</span></li>
-      <li>Data Technology and Applications <span class="campus">Hsinchu</span></li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>
-      <span class="zh">114 學年度 下學期</span><span class="en">Spring 2026</span>
-      <span class="term zh">2026 Spring</span><span class="term en">114-2</span>
-    </summary>
-    <ul class="courses zh">
-      <li>網路概論 <span class="campus">新竹</span></li>
-      <li>網路規劃設計 <span class="campus">新竹</span></li>
-      <li>Python 程式語言 <span class="campus">台北</span></li>
-      <li>Python 程式語言實務 <span class="campus">台北</span></li>
-    </ul>
-    <ul class="courses en">
-      <li>Computer Networks and the Internet <span class="campus">Hsinchu</span></li>
-      <li>Network Planning and Design <span class="campus">Hsinchu</span></li>
-      <li>Python Programming Language <span class="campus">Taipei</span></li>
-      <li>Python Programming in Practice <span class="campus">Taipei</span></li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>
-      <span class="zh">114 學年度 上學期</span><span class="en">Fall 2025</span>
-      <span class="term zh">2025 Fall</span><span class="term en">114-1</span>
-    </summary>
-    <ul class="courses zh">
-      <li>無線與行動網路概論 <span class="campus">新竹</span></li>
-      <li>網路概論 <span class="campus">台北</span></li>
-      <li>無線通訊與網路安全技術 <span class="campus">台北・碩士班</span></li>
-      <li>資訊安全導論 <span class="campus">台北・碩士班</span></li>
-    </ul>
-    <ul class="courses en">
-      <li>Introduction to Wireless and Mobile Networking <span class="campus">Hsinchu</span></li>
-      <li>Computer Networks and the Internet <span class="campus">Taipei</span></li>
-      <li>Wireless Communications and Network Security <span class="campus">Taipei · M.S.</span></li>
-      <li>Introduction to Information Security <span class="campus">Taipei · M.S.</span></li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>
-      <span class="zh">113 學年度 下學期</span><span class="en">Spring 2025</span>
-      <span class="term zh">2025 Spring</span><span class="term en">113-2</span>
-    </summary>
-    <ul class="courses zh">
-      <li>APPs 安全檢測 <span class="campus">台北・新竹</span></li>
-      <li>軟體測試 <span class="campus">台北・新竹</span></li>
-    </ul>
-    <ul class="courses en">
-      <li>Apps Security Testing <span class="campus">Taipei · Hsinchu</span></li>
-      <li>Software Testing <span class="campus">Taipei · Hsinchu</span></li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>
-      <span class="zh">113 學年度 上學期</span><span class="en">Fall 2024</span>
-      <span class="term zh">2024 Fall</span><span class="term en">113-1</span>
-    </summary>
-    <ul class="courses zh">
-      <li>網際網路與網頁安全 <span class="campus">新竹</span></li>
-      <li>網站安全防護實務 <span class="campus">台北</span></li>
-      <li>物聯網系統整合應用 <span class="campus">台北・碩士班</span></li>
-      <li>資訊安全導論 <span class="campus">台北・碩士班</span></li>
-    </ul>
-    <ul class="courses en">
-      <li>Internet and Website Security <span class="campus">Hsinchu</span></li>
-      <li>Web Application Security Practice <span class="campus">Taipei</span></li>
-      <li>Smart Applications and IoT System Integration <span class="campus">Taipei · M.S.</span></li>
-      <li>Introduction to Information Security <span class="campus">Taipei · M.S.</span></li>
-    </ul>
-  </details>
+<section id="contact-section">
+  <h2 class="zh">聯絡方式</h2>
+  <h2 class="en">Contact</h2>
+  <div class="contact-grid">
+    <div class="contact-pane">
+      <h3 class="subsection">Email</h3>
+      <p class="contact-email">jacky5112 [at] cute.edu.tw</p>
+      <button class="copy-email" id="copy-email" type="button"><span class="zh">複製 Email</span><span class="en">Copy email address</span></button>
+      <span class="copy-result" id="copy-result" role="status" aria-live="polite"></span>
+      <p class="contact-secondary"><a href="https://orcid.org/0009-0001-5932-5761" target="_blank" rel="noopener noreferrer">ORCID: 0009-0001-5932-5761</a></p>
+      <p class="contact-secondary zh"><a href="/card/" target="_blank" rel="noopener noreferrer">QR Code 數位名片與儲存聯絡人</a></p>
+      <p class="contact-secondary en"><a href="/card/" target="_blank" rel="noopener noreferrer">Digital card · QR Code · Save contact</a></p>
+    </div>
+    <div class="contact-pane">
+      <div class="zh"><h3 class="subsection">台北校區</h3><p>忠孝樓 401 室<br>(02) 2931-3416 轉 2964</p><h3 class="subsection">新竹校區</h3><p>日新樓 511 室<br>(03) 699-1111 轉 1381</p></div>
+      <div class="en"><h3 class="subsection">Taipei Campus</h3><p>Zhongxiao Building, Room 401<br>+886-2-2931-3416 ext. 2964</p><h3 class="subsection">Hsinchu Campus</h3><p>Rixin Building, Room 511<br>+886-3-699-1111 ext. 1381</p></div>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <span class="zh">最後更新 2026.10　·　黃綱正</span>
-  <span class="en">Last updated 2026.10　·　Gang-Cheng Huang</span>
+  <span class="zh">最後更新 2026.12　·　黃綱正</span>
+  <span class="en">Last updated 2026.12　·　Gang-Cheng Huang</span>
 </footer>
 
 </main>
@@ -774,6 +881,25 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
   window.addEventListener('resize',requestUpdate);
   window.addEventListener('hashchange',requestUpdate);
   update();
+})();
+
+/* ---------- copy email without displaying @ in the page ---------- */
+(function(){
+  var button=document.getElementById('copy-email');
+  if(!button)return;
+  button.addEventListener('click',function(){
+    var email='jacky5112'+String.fromCharCode(64)+'cute.edu.tw';
+    var status=document.getElementById('copy-result');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){
+        status.textContent=document.documentElement.getAttribute('data-lang')==='zh'?'已複製電子郵件地址':'Email address copied';
+      },function(){
+        status.textContent=document.documentElement.getAttribute('data-lang')==='zh'?'請手動複製地址':'Please copy the address manually';
+      });
+    } else {
+      status.textContent=document.documentElement.getAttribute('data-lang')==='zh'?'請手動複製地址':'Please copy the address manually';
+    }
+  });
 })();
 
 /* ---------- Cahn-Hilliard phase separation behind the portrait ---------- */
