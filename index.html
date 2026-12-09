@@ -10,6 +10,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+TC:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* Read URL preference before styles to avoid a language flash. */
+(function(){
+  var q=new URLSearchParams(window.location.search).get('lang');
+  var saved=null;
+  if(q!=='zh' && q!=='en'){
+    try{saved=window.localStorage.getItem('gch-language');}catch(e){}
+  }
+  var language=(q==='zh'||q==='en')?q:
+    ((saved==='zh'||saved==='en')?saved:
+     ((navigator.language||'en').toLowerCase().indexOf('zh')===0?'zh':'en'));
+  document.documentElement.setAttribute('data-lang',language);
+  document.documentElement.setAttribute('lang',language==='zh'?'zh-Hant':'en');
+})();
+</script>
 <style>
 /* ---------- tokens ---------- */
 :root{
@@ -115,6 +130,12 @@ li.zh,li.en{display:list-item}
 }
 
 
+.rail-cv{margin-top:1.05rem}
+.rail-cv a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;
+  padding:.62rem .75rem;border:1px solid #304451;border-radius:6px;color:#b9d2dc;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;line-height:1.5}
+.rail-cv a:hover{border-color:#79b8c9;background:rgba(121,184,201,.055);color:#d8eff4}
+.print-masthead{display:none}
 /* ---------- overview and full-width academic layout ---------- */
 .overview-lede{margin:0 0 .95rem;max-width:78ch;font-size:1.08rem;line-height:1.82;color:#aab8c7}
 .overview-support{margin:0;max-width:85ch;color:#aab8c7;line-height:1.86}
@@ -260,6 +281,18 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
   summary::after{display:none}
   .courses{color:#222!important}
   footer{border-top:1pt solid #999;color:#444!important}
+  /* CV-friendly A4 print: white paper, no fixed rail, full visible content. */
+  .rail,.copy-email,.copy-result,.overview-pills,.profile-path{display:none!important}
+  .print-masthead{display:block!important;margin:0 0 9mm;border-bottom:1pt solid #aaa;padding:0 0 5mm;break-after:avoid}
+  .print-masthead h1{font-family:Arial,sans-serif;font-size:19pt;line-height:1.2;color:#000!important;margin:0 0 2mm}
+  .print-masthead p{font-size:9pt;color:#333!important;margin:.7mm 0!important}
+  .main{padding:0!important}
+  .overview-lede,.overview-support,.contact-pane p{color:#222!important}
+  section{margin-bottom:8mm!important;break-before:auto}
+  h2{break-after:avoid}
+  .pub-entry{break-inside:avoid}
+  .review-list{columns:2}
+  .qrimage{print-color-adjust:exact}
 }
 </style>
 </head>
@@ -293,9 +326,15 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
       <li><a href="#publications"><span class="zh">論文</span><span class="en">Publications</span></a></li>
       <li><a href="#teaching"><span class="zh">教學</span><span class="en">Teaching</span></a></li>
       <li><a href="#service"><span class="zh">服務</span><span class="en">Service</span></a></li>
+      <li><a href="#education"><span class="zh">學經歷</span><span class="en">Background</span></a></li>
       <li><a href="#contact-section"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
     </ul>
   </nav>
+  <div class="rail-cv">
+    <a href="/Gang-Cheng-Huang-CV.pdf" download="Gang-Cheng-Huang-CV.pdf" type="application/pdf">
+      <span class="zh">下載學術履歷（PDF）</span><span class="en">Download CV (PDF)</span><span aria-hidden="true">↓</span>
+    </a>
+  </div>
 
   <div class="rail-block">
     <p class="rail-h zh">聯絡</p>
@@ -326,6 +365,12 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
 
 <!-- ============ MAIN ============ -->
 <main class="main">
+  <header class="print-masthead">
+    <h1>Gang-Cheng Huang, Ph.D.</h1>
+    <p class="zh">中國科技大學資訊工程系 助理教授</p>
+    <p class="en">Assistant Professor · Department of Computer Science and Information Engineering · China University of Technology</p>
+    <p>jacky5112 [at] cute.edu.tw · jacky5112.github.io · ORCID 0009-0001-5932-5761</p>
+  </header>
 
 <section id="overview" class="overview">
   <h2 class="zh">總覽</h2>
@@ -805,17 +850,47 @@ footer{margin-top:4.5rem;padding-top:1.45rem;border-top:1px solid var(--line);
 </div>
 
 <script>
-/* ---------- language toggle ---------- */
+/* ---------- shared language preference, URL overrides storage ---------- */
 (function(){
-  var root=document.documentElement, bz=document.getElementById('btn-zh'), be=document.getElementById('btn-en');
-  function set(l){
-    root.setAttribute('data-lang',l);
-    root.setAttribute('lang', l==='zh' ? 'zh-Hant' : 'en');
-    bz.setAttribute('aria-pressed', l==='zh');
-    be.setAttribute('aria-pressed', l==='en');
+  var root=document.documentElement;
+  var buttons={zh:document.getElementById('btn-zh'),en:document.getElementById('btn-en')};
+  function valid(l){return l==='zh'||l==='en'}
+  function resolve(){
+    var q=new URLSearchParams(window.location.search).get('lang');
+    if(valid(q))return q;
+    try{var p=window.localStorage.getItem('gch-language');if(valid(p))return p;}catch(e){}
+    return (navigator.language||'en').toLowerCase().indexOf('zh')===0?'zh':'en';
   }
-  bz.addEventListener('click',function(){set('zh')});
-  be.addEventListener('click',function(){set('en')});
+  function updateLinks(lang){
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var raw=a.getAttribute('href');
+      if(!raw||raw.charAt(0)==='#')return;
+      try{
+        var u=new URL(raw,window.location.href);
+        if(u.origin!==window.location.origin || (u.pathname!=='/'&&u.pathname!=='/card/'))return;
+        u.searchParams.set('lang',lang);
+        a.setAttribute('href',u.pathname+u.search+u.hash);
+      }catch(e){}
+    });
+  }
+  function apply(lang,updateAddress){
+    if(!valid(lang))return;
+    root.setAttribute('data-lang',lang);
+    root.setAttribute('lang',lang==='zh'?'zh-Hant':'en');
+    buttons.zh.setAttribute('aria-pressed',String(lang==='zh'));
+    buttons.en.setAttribute('aria-pressed',String(lang==='en'));
+    try{window.localStorage.setItem('gch-language',lang);}catch(e){}
+    if(updateAddress){
+      var u=new URL(window.location.href);
+      u.searchParams.set('lang',lang);
+      window.history.replaceState(window.history.state,'',u.pathname+u.search+u.hash);
+    }
+    updateLinks(lang);
+  }
+  buttons.zh.addEventListener('click',function(){apply('zh',true)});
+  buttons.en.addEventListener('click',function(){apply('en',true)});
+  window.addEventListener('popstate',function(){apply(resolve(),false)});
+  apply(resolve(),false);
 })();
 
 /* ---------- section navigation / active section ---------- */
